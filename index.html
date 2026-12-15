@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="https://googleapis.com">
+    <link rel="icon" href="assets/logo.png"/>
+    <meta name="description" content="">
+    <title>ShotLine</title>
+    <link rel="stylesheet" href="style.css"/>
+  </head>
+  <body>
+    <div class="headder">
+        <div class="logoDiv">
+            <img src="assets/shotline.png">
+            <h1>ShotLine</h1>
+        </div>
+        <div class="logoDiv">
+        <button id="add" style="height: 3.5rem; width: 3.5rem; margin-right: 1rem;"><img style="height: 3.5rem; width: 3.5rem;" src="assets/square-plus.svg"></button>
+        <button id="account" style="height: 3.5rem; width: 3.5rem; margin-right: 1rem;"><img style="height: 3.5rem; width: 3.5rem;" src="assets/circle-user-round.svg"></button>
+        </div> 
+    </div>
+    <div class="projects">
+       
+    </div>
+    <dialog id="createProject">
+        <form>
+            <h2>Create Project</h2>
+            <p>Please name your new project.</p>
+            <input type="text" value="Untitled project">
+            <div><button id="cancel" type="reset">Cancel</button><button type="submit">Create</button></div>
+        </form>
+    </dialog>
+    <dialog id="account">
+
+    </dialog>
+  </body>
+  <script type="module" src="index.js"></script>
+</html>

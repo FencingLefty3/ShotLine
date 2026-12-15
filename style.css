@@ -1,0 +1,94 @@
+:root {
+    --white: #dadada;
+    --red: #ae2c0a;
+
+}
+html {
+    background: linear-gradient(180deg, #606366 15%, #3E4042 40%, #222426 100%);
+    background-color: hsl(60, 1%, 16%);
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: 100% auto;
+
+    min-width: 100dvw;
+    min-height: 100dvh;
+}
+dialog {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #222426;
+    width: 80dvw;
+    height: 80dvh;
+
+    outline: none;
+    border: 2px solid var(--white);
+    border-radius: 15px;
+}
+dialog[open] {
+    display: flex;
+}
+button {
+    background: none;
+    outline: none;
+    border: none;
+    color: var(--white);
+}
+button:hover {
+    opacity: 0.6;
+}
+input {
+    background: transparent;
+    border: 2px solid var(--red);
+    border-radius: 8px;
+
+    outline: none;
+    color: var(--white);
+    min-height: 2.5rem;
+    width: 50dvw;
+    font-size: 1rem;
+}
+h1 {
+    color: var(--white);
+    font-family: 'Libre Franklin', sans-serif;
+    font-weight: 600; /* SemiBold / Demi */
+    font-size: 3.5rem;
+    height: 3.5rem;
+}
+h2 {
+    color: var(--white);
+    font-family: 'Libre Franklin', sans-serif;
+    margin-bottom: 0;
+    font-weight: 600; /* SemiBold / Demi */
+    font-size: 2.5rem;
+    height: 2.5rem;
+}
+p {
+    color: var(--white);
+    font-family: 'Libre Franklin', sans-serif;
+    font-weight: 200; /* SemiBold / Demi */
+    font-size: 1rem;
+    height: 1rem;
+}
+.headder {
+    height: 10dvh;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+.logoDiv {
+    height: 100%;
+    width: max-content;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.logoDiv img {
+    max-height: 100%;
+    width: auto;
+    aspect-ratio: 1 / 1;
+}
