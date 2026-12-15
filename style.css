@@ -29,19 +29,35 @@ dialog {
 dialog[open] {
     display: flex;
 }
-button {
+#add, #account {
     background: none;
     outline: none;
     border: none;
     color: var(--white);
 }
+button {
+    background: none;
+    outline: none;
+    border: 1px solid var(--white);
+    border-radius: 15px;
+    height: 2.5rem;
+    width: 40%;
+    font-size: 1rem;
+    color: var(--white);
+}
 button:hover {
     opacity: 0.6;
+}
+button[type="submit"] {
+    background-color: var(--red);
+    color: #222426;
+    border: 1px solid #222426;
 }
 input {
     background: transparent;
     border: 2px solid var(--red);
     border-radius: 8px;
+    padding: 0 0.5rem;
 
     outline: none;
     color: var(--white);
@@ -91,4 +107,12 @@ p {
     max-height: 100%;
     width: auto;
     aspect-ratio: 1 / 1;
+}
+#submitDiv {
+    width: 100%;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
 }
