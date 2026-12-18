@@ -139,6 +139,10 @@ p {
     cursor: pointer;
     opacity: 0.6;
 }
+#back:hover {
+    cursor: pointer;
+    opacity: 0.6;
+}
 #submitDiv {
     width: 100%;
     margin-top: 1rem;
@@ -146,4 +150,15 @@ p {
     flex-direction: row;
     align-items: center;
     justify-content: space-evenly;
+}
+#editor {
+    background-color: #222426;
+    min-width: 80dvw;
+    min-height: 70dvh;
+    margin: 2rem 0;
+    overflow: hidden;
+
+    outline: none;
+    border: 2px solid var(--white);
+    border-radius: 15px;
 }

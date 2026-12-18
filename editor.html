@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link rel="stylesheet" href="https://googleapis.com">
+    <link rel="stylesheet" href="https://uicdn.toast.com/editor/3.2.2/toastui-editor.min.css">
     <link rel="icon" href="assets/logo.png"/>
     <meta name="description" content="">
     <title>ShotLine Editor</title>
@@ -12,8 +13,13 @@
   </head>
   <body>
     <div class="headder">
-        <h1></h1>
+        <div class="logoDiv">
+            <img id="back" style="height: 3.5rem; width: 3.5rem;" src="assets/chevron-left.svg" title="back">
+            <h1 style="height: 3.5rem; width: 3.5rem; font-size: 3rem; margin-right: 1rem;"></h1>
+        </div>
     </div>
+    <div id="editor"></div>
   </body>
+  <script src="https://uicdn.toast.com/editor/3.2.2/toastui-editor-all.min.js"></script>
   <script type="module" src="editor.js"></script>
 </html>
