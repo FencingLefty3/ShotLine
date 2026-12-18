@@ -21,7 +21,7 @@
         <button id="account" style="height: 3.5rem; width: 3.5rem; margin-right: 1rem;"><img id="accountIcon" style="height: 3.5rem; width: 3.5rem;"></button>
         </div> 
     </div>
-    <div class="projectHolder">
+    <div id="projectHolder" class="projectHolder">
        
     </div>
     <dialog id="createProject">
@@ -40,7 +40,7 @@
 
         <p>Password:</p>
         <input id="loginPassword" type="password" required autocomplete="current-password">
-        <div style="display: flex;flex-direction: row;width: 80%;justify-content: center;gap: 10%;margin: 5% 0;">
+        <div style="display: flex;flex-direction: row;width: 100%;justify-content: center;gap: 10%;margin: 5% 0;">
             <button type="button" id="toSignUp">New? <br> Sign Up</button>
             <button type="submit">Login</button>
         </div>
@@ -56,9 +56,9 @@
 
         <p>Password:</p>
         <input id="SignUpPassword" type="password" required minlength="6" maxlength="24" autocomplete="new-password">
-        <div style="display: flex;flex-direction: row;width: 80%;justify-content: center;gap: 10%;margin: 5% 0;">
+        <div style="display: flex;flex-direction: row;width: 100%;justify-content: center;gap: 10%;margin: 5% 0;">
             <button type="button" id="toLogin">Back? <br> Login</button>
-            <button type="submit" style="background: #5d5484;">Sign Up</button>
+            <button type="submit">Sign Up</button>
         </div>
         <p id="signUpMsg"></p>
     </form>

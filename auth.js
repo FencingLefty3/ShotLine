@@ -1,10 +1,13 @@
-import { $, supabase } from './index.js'
+import { supabase } from './client.js'
 
+const $ = (id) => document.getElementById(id)
+
+export function initAuth() {
 const authDialog = $('auth')
-const loginForm  = $('login');
-const signupForm = $('signup');
-const loginMsg   = $('loginMsg');
-const signUpMsg  = $('signUpMsg');
+const loginForm  = $('login')
+const signupForm = $('signup')
+const loginMsg   = $('loginMsg')
+const signUpMsg  = $('signUpMsg')
 
 //auth nav
 $('toLogin').addEventListener('click', () => {
@@ -18,7 +21,7 @@ $('toSignUp').addEventListener('click', () => {
 
 // login
 
-export async function logIn(e) {
+async function logIn(e) {
     e.preventDefault()
     loginMsg.textContent = ''
 
@@ -71,8 +74,9 @@ signupForm.addEventListener('submit', async (e) => {
     }
 })
 
-// logout
+}
 
+// logout
 export async function logOut() {
     const { error } = await supabase.auth.signOut({ scope: 'local' })
 }

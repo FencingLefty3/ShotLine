@@ -29,6 +29,10 @@ dialog {
 dialog[open] {
     display: flex;
 }
+form {
+    flex-direction: column;
+    padding: 0.4rem;
+}
 #add, #account {
     background: none;
     outline: none;
@@ -107,6 +111,33 @@ p {
     max-height: 100%;
     width: auto;
     aspect-ratio: 1 / 1;
+}
+.projectHolder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: 3rem;
+}
+.projectCard {
+    background-color: #222426;
+    width: 80dvw;
+    padding: 0 0.5rem;
+    
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    border: 2px solid var(--white);
+    border-radius: 15px;
+    cursor: pointer;
+}
+.projectCard img:hover, p:hover {
+    cursor: pointer;
+    opacity: 0.6;
 }
 #submitDiv {
     width: 100%;

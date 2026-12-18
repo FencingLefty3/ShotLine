@@ -1,10 +1,7 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { logIn, logOut } from './auth.js'
+import { initAuth, logOut } from './auth.js'
+import { supabase } from './client.js'
 
-export const supabase = createClient(
-  'https://xdxnxijvcjivvncilntc.supabase.co',
-  'sb_publishable_IaE77GeXlMUjY5Th0Z3K2A_wa8Qo8I0' 
-);
+export { supabase }
 
 export const $ = (id) => document.getElementById(id)
 
@@ -12,6 +9,7 @@ const proDialog = $('createProject')
 const form = proDialog.querySelector('form')
 const nameInput = form.querySelector('input')
 const projectHolder = $('projectHolder')
+initAuth()
 
 //dialog nav
 $('add').addEventListener('click', () => (proDialog.showModal()))
@@ -59,15 +57,22 @@ async function loadProjects() {
 function renderProject(project) {
     const card = document.createElement('div')
     const name = document.createElement('p')
+    const edit = document.createElement('img')
     card.className = 'projectCard'
     card.dataset.id = project.id
     name.textContent = project.name
-    card.append(name)
+    edit.src = 'assets/ellipsis-vertical.svg'
+    card.append(name, edit)
+
+    card.addEventListener('click', (e) => {
+        if (e.target != edit) {
+            document.location = `./editor.html#${project.id}`
+        }
+    })
 
     projectHolder.append(card)
 }
 
-loadProjects()
 //user handler
 
 const ICONS = {
@@ -76,9 +81,21 @@ const ICONS = {
 };
 
 const accountIcon = $('accountIcon')
+const accountBtn = $('account')
 function updateAccountIcon(session) {
-    accountIcon.src = session ? ICONS.loggedIn : ICONS.loggedIn.loggedOut
+    accountIcon.src = session ? ICONS.loggedOut : ICONS.loggedIn
+    accountIcon.alt = session ? "Account LogOut" : "Account LogIn"
+    accountIcon.title = session? "Log-out of account" : "Log-in to account"
 }
+
+accountBtn.addEventListener('click', async () => {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session) {
+    if (confirm('Log out?')) logOut();
+  } else {
+    $('auth').showModal();
+  }
+});
 
 supabase.auth.onAuthStateChange((event, session) => {
     updateAccountIcon(session)
@@ -87,6 +104,6 @@ supabase.auth.onAuthStateChange((event, session) => {
         loadProjects()
     } else {
         projectHolder.innerHTML = '';
-        logIn()
+        $('auth').showModal()
     }
 })
