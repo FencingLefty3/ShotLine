@@ -93,6 +93,7 @@ p {
 }
 .headder {
     height: 10dvh;
+    width: 100dvw;
 
     display: flex;
     flex-direction: row;
@@ -135,7 +136,7 @@ p {
     border-radius: 15px;
     cursor: pointer;
 }
-.projectCard img:hover, p:hover {
+.projectCard img:hover, .projectCard p:hover {
     cursor: pointer;
     opacity: 0.6;
 }
@@ -153,12 +154,51 @@ p {
 }
 #editor {
     background-color: #222426;
-    min-width: 80dvw;
-    min-height: 70dvh;
+    width: 90dvw;
+    min-height: max-content;
     margin: 2rem 0;
     overflow: hidden;
 
     outline: none;
     border: 2px solid var(--white);
     border-radius: 15px;
+}
+.toastui-editor-defaultUI-toolbar .dialogue-toolbar-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    background-image: none;
+}
+.toastui-editor-defaultUI-toolbar .dialogue-toolbar-icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+
+.toastui-editor-defaultUI .toastui-editor-contents blockquote {
+  border-left: none;
+  margin: 1rem auto;
+  padding: 0;
+  max-width: 28rem;
+  color: inherit;
+}
+
+.toastui-editor-defaultUI .toastui-editor-contents blockquote p {
+  color: #a9afb4;
+  margin: 0;
+}
+
+.toastui-editor-defaultUI .toastui-editor-contents blockquote > p:first-child {
+  margin-bottom: 1rem;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: bold;
+  color: inherit;
+}
+
+.toastui-editor-defaultUI .toastui-editor-contents p,
+.toastui-editor-defaultUI .toastui-editor-contents h1,
+.toastui-editor-defaultUI .toastui-editor-contents h2 {
+    height: auto;
 }

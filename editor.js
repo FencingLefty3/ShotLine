@@ -37,6 +37,17 @@ if (!project) {
 h1.textContent = project.name
 
 // editor 
+const dialogEditor = document.createElement('button');
+dialogEditor.type = 'button';
+dialogEditor.className = 'toastui-editor-toolbar-icons dialogue-toolbar-button';
+
+const img = document.createElement('img');
+img.src = './assets/quote.svg';
+img.alt = 'Dialog Quote';
+img.className = 'dialogue-toolbar-icon';
+dialogEditor.appendChild(img);
+
+
 const editor = new toastui.Editor({
     el: $('editor'),
     height: 'calc(100vh - 6rem)',
@@ -44,8 +55,36 @@ const editor = new toastui.Editor({
     previewStyle: 'vertical',
     hideModeSwitch: true,
     initialValue: project.content,
+    theme: 'dark',
     usageStatistics: false,
+    toolbarItems: [
+    ['heading', 'bold', 'italic', 'strike'],
+    ['hr', {
+        name: 'Dialogue',
+        tooltip: 'Dialogue Block',
+        el: dialogEditor
+      }],
+      
+    ['ul', 'ol', 'task'],
+    ]
 })
+
+editor.addCommand('wysiwyg', 'dialog', (payload, state, dispatch) => {
+  const { schema, tr } = state;
+
+  const name = schema.nodes.paragraph.create(null, schema.text('CHARACTER'));
+  //const break = schema.nodes
+  const line = schema.nodes.paragraph.create(null, schema.text('Dialog text'));
+  const block = schema.nodes.blockQuote.create(null, [name, line]);
+
+  dispatch(tr.replaceSelectionWith(block));
+  return true;
+});
+
+dialogEditor.addEventListener('click', () => {
+  editor.exec('dialog');
+  editor.focus();
+});
 
 // autosave
 let timer
