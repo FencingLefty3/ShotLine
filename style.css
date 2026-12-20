@@ -144,6 +144,12 @@ p {
     cursor: pointer;
     opacity: 0.6;
 }
+.imgBtn:hover {
+
+    cursor: pointer;
+    opacity: 0.6;
+    background: #2e3036;
+}
 #submitDiv {
     width: 100%;
     margin-top: 1rem;
@@ -151,6 +157,20 @@ p {
     flex-direction: row;
     align-items: center;
     justify-content: space-evenly;
+}
+#menuDiv {
+    background-color: #232428;
+    overflow: hidden;
+
+    border: 2px solid var(--white);
+    border-radius: 15px;
+}
+#shareDiv {
+    background-color: #232428;
+    overflow: hidden;
+
+    border: 2px solid var(--white);
+    border-radius: 15px;
 }
 #editor {
     background-color: #222426;

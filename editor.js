@@ -42,7 +42,7 @@ dialogEditor.type = 'button';
 dialogEditor.className = 'toastui-editor-toolbar-icons dialogue-toolbar-button';
 
 const img = document.createElement('img');
-img.src = './assets/quote.svg';
+img.src = './assets/button/quote.svg';
 img.alt = 'Dialog Quote';
 img.className = 'dialogue-toolbar-icon';
 dialogEditor.appendChild(img);
