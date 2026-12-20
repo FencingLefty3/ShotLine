@@ -61,12 +61,12 @@ function renderProject(project) {
     card.className = 'projectCard'
     card.dataset.id = project.id
     name.textContent = project.name
-    edit.src = 'assets/ellipsis-vertical.svg'
+    edit.src = 'assets/button/ellipsis-vertical.svg'
     card.append(name, edit)
 
     card.addEventListener('click', (e) => {
         if (e.target != edit) {
-            document.location = `./editor.html#${project.id}`
+            document.location = `./editor.html?id=${project.id}`
         }
     })
 
@@ -76,8 +76,8 @@ function renderProject(project) {
 //user handler
 
 const ICONS = {
-  loggedOut: 'assets/log-out.svg',
-  loggedIn:  'assets/log-in.svg',
+  loggedOut: 'assets/button/log-out.svg',
+  loggedIn:  'assets/button/log-in.svg',
 };
 
 const accountIcon = $('accountIcon')

@@ -12,23 +12,34 @@
     <title>ShotLine Editor</title>
     <link rel="stylesheet" href="style.css"/>
   </head>
-  <body style="    align-items: center;
+  <body style="align-items: center;
     display: flex;
     flex-direction: column;">
     <div class="headder">
         <div class="logoDiv">
             <img id="back" style="height: 3.5rem; width: 3.5rem;" src="assets/button/chevron-left.svg" title="back">
-            <h1 style="height: 3.5rem; width: 3.5rem; font-size: 3rem; margin-right: 1rem;"></h1>
+            <h1 style="height: 3.5rem; width: max-content; font-size: 3rem; margin-right: 1rem;"></h1>
+            <p style="width: 9rem;" id="status"></p>
         </div><div class="logoDiv" id="menuDiv">
-            <img class="imgBtn" id="share" style="height: 3.5rem; width: 3.5rem;" src="assets/chevron-left.svg" title="share">
-            <img class="imgBtn" id="share" style="height: 3.5rem; width: 3.5rem;" src="assets/chevron-left.svg" title="share">
-            <img class="imgBtn" id="share" style="height: 3.5rem; width: 3.5rem;" src="assets/chevron-left.svg" title="share">
+            <img class="imgBtn" id="fileBtn" src="assets/button/file-text.svg" title="Main File">
+            <img class="imgBtn" id="dialogBtn" src="assets/button/dialog.svg" title="Dialog">
+            <img class="imgBtn" id="settingBtn" src="assets/button/park.svg" title="Scene Descriptions">
         </div><div class="logoDiv" id="shareDiv">
-            <img class="imgBtn" id="share" style="height: 3.5rem; width: 3.5rem;" src="assets/button/share.svg" title="share">
-            <img class="imgBtn" id="print" style="height: 3.5rem; width: 3.5rem;" src="assets/button/printer.svg" title="print">
+            <img class="imgBtn" id="share" src="assets/button/share.svg" title="share">
+            <img class="imgBtn" id="print" src="assets/button/printer.svg" title="print">
         </div>
     </div>
     <div id="editor"></div>
+    <div class="logoDiv" style="width: 100% !important;" id="dialog" hidden>
+        <div id="dialogChar">
+        </div>
+        <div id="dialogContents">
+
+        </div>
+    </div>
+    <div id="setting" class="toastui-editor-dark" hidden>
+        <div id="settingContents" style="padding: 18px 25px;" class="toastui-editor-contents ProseMirror"></div>
+    </div>
   </body>
   <script src="https://uicdn.toast.com/editor/3.2.2/toastui-editor-all.min.js"></script>
   <script type="module" src="editor.js"></script>
