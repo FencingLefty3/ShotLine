@@ -46,15 +46,11 @@ Start the server
 
 ## Screenshots
 
+<img width="1911" height="1027" alt="image" src="https://github.com/user-attachments/assets/1525ef52-7ee4-4ecb-ac89-200592f2a1c0" />
+<img width="1911" height="1022" alt="image" src="https://github.com/user-attachments/assets/1c96c1c9-6921-4d6f-ba80-4a0391831110" />
 
 
-![screenshotWide](https://github.com/FencingLefty3/Formation/blob/main/assets/Screenshot1.png?raw=true)
 
-![screenshotNarrow](https://github.com/FencingLefty3/Formation/blob/main/assets/Screenshot2.png?raw=true)
 ## Appendix
 
->US weather data from https://api.weather.gov  
->International weather data from https://open-meteo.com/  
->City lookup from https://geocoding-api.open-meteo.com  
->No weather emergency alerts for international users, US only.
-
+>
