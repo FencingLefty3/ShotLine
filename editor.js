@@ -35,6 +35,7 @@ function hashRender() {
         $('dialog').hidden = true
         $('setting').hidden = true
     }
+    return hashId
 }
 
 window.addEventListener('hashchange', () => {
@@ -163,7 +164,8 @@ const chars = []
 
 function selectedChar(char) {
     console.log('test')
-    $('dialogChar').querySelectorAll('blockquote').forEach(b => {
+    $('dialogContents').querySelectorAll('blockquote').forEach(b => {
+        console.log(b)
         b.hidden = b.dataset.char !== char
     });
 }
@@ -177,10 +179,12 @@ function renderDialog() {
     const quotes = Array.from(doc.querySelectorAll('blockquote'))
 
     dialog.replaceChildren()
+    chars.length = 0
     for (let i = 0; i < quotes.length; i++) {
         const el = quotes[i]
         const h1 = el.querySelector('strong')
-        const char = h1?.textContent ?? null;
+        const p  = el.querySelector('p')
+        const char = h1?.textContent ?? p?.textContent ?? null;
         if (char && !chars.includes(char)) {
             chars.push(char);
         }
@@ -225,8 +229,15 @@ function renderSetting() {
 
 //print
 $('print').addEventListener('click', async () => {
-    
-    const file = new File([editor.getMarkdown()], `${project.name}.md`, { 
+    const hash = hashRender()
+
+    const content = hash === 'dialog'
+    ? $('dialogContents').innerText
+    : hash === 'setting'
+        ? $('settingContents').innerText
+        : editor.getMarkdown()
+
+    const file = new File([content], `${project.name}.md`, { 
         type: 'text/markdown;charset=utf-8' 
     })
 
