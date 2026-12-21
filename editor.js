@@ -263,6 +263,8 @@ $('print').addEventListener('click', async () => {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
 })
 
+$('share').addEventListener('click', async () => {await navigator.clipboard.writeText(window.location.href);})
+
 renderDialog()
 renderSetting()
 hashRender()

@@ -17,13 +17,14 @@ body {
     margin: 0;
 }
 dialog {
-    flex-direction: row;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 
     background-color: #222426;
     width: 80dvw;
-    height: 80dvh;
+    min-height: max-content;
+    max-height: 80dvh;
 
     outline: none;
     border: 2px solid var(--white);
@@ -31,6 +32,9 @@ dialog {
 }
 dialog[open] {
     display: flex;
+}
+dialog h2 {
+    margin-bottom: 1rem;
 }
 form {
     flex-direction: column;
@@ -51,27 +55,58 @@ button {
     width: 40%;
     font-size: 1rem;
     color: var(--white);
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
 }
 button:hover {
     opacity: 0.6;
 }
 button[type="submit"] {
-    background-color: var(--red);
+    background-color: var(--white);
     color: #222426;
     border: 1px solid #222426;
 }
-input {
-    background: transparent;
-    border: 2px solid var(--red);
-    border-radius: 8px;
-    padding: 0 0.5rem;
+.input-wrapper {
+  position: relative;
+  width: 50dvw; 
 
-    outline: none;
-    color: var(--white);
-    min-height: 2.5rem;
-    width: 50dvw;
-    font-size: 1rem;
+  margin: 1rem 0;
 }
+
+input {
+  background: transparent;
+  border: 2px solid var(--white);
+  border-radius: 8px;
+  padding: 0 0.75rem;
+  outline: none;
+  color: var(--white);
+  min-height: 2.5rem;
+  width: 100%; 
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+input:focus {
+    border: 2px solid var(--red);
+}
+
+label {
+  position: absolute;
+  left: 12px;
+  top: 0;
+
+  transform: translateY(-50%);
+  background-color: var(--black, #222426); 
+  color: var(--white);
+  padding: 0 6px;
+  font-size: 1rem;
+  pointer-events: none;
+}
+
 h1 {
     color: var(--white);
     font-family: 'Libre Franklin', sans-serif;

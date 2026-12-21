@@ -1,4 +1,4 @@
-import { initAuth, logOut } from './auth.js'
+import './auth.js'
 import { supabase } from './client.js'
 
 export { supabase }
@@ -9,7 +9,6 @@ const proDialog = $('createProject')
 const form = proDialog.querySelector('form')
 const nameInput = form.querySelector('input')
 const projectHolder = $('projectHolder')
-initAuth()
 
 //dialog nav
 $('add').addEventListener('click', () => (proDialog.showModal()))
@@ -19,6 +18,14 @@ proDialog.addEventListener("click", (event) => {
   }
 });
 $('cancel').addEventListener('click', () => proDialog.close())
+
+$('accountDlg').addEventListener("click", (event) => {
+  if (event.target === $('accountDlg')) {
+    $('accountDlg').close();
+  }
+});
+$('logOut').addEventListener('click', async () => { if (confirm('Log out?')) await supabase.auth.signOut(); })
+
 
 //project create
 form.addEventListener('submit', async (e) => {
@@ -76,24 +83,34 @@ function renderProject(project) {
 //user handler
 
 const ICONS = {
-  loggedOut: 'assets/button/log-out.svg',
+  loggedOut: 'assets/button/circle-user-round.svg',
   loggedIn:  'assets/button/log-in.svg',
 };
 
 const accountIcon = $('accountIcon')
-const accountBtn = $('account')
+
 function updateAccountIcon(session) {
     accountIcon.src = session ? ICONS.loggedOut : ICONS.loggedIn
-    accountIcon.alt = session ? "Account LogOut" : "Account LogIn"
-    accountIcon.title = session? "Log-out of account" : "Log-in to account"
+    accountIcon.alt = session ? "Account Info" : "Account LogIn"
+    accountIcon.title = session? "View Account Info" : "Log-in to account"
 }
 
+const { data: { user }, error } = await supabase.auth.getUser();
+
+if (user) {
+  const username = user.user_metadata.username;
+  const email = user.email
+  $('username').textContent = username
+  $('email').textContent = email
+}
+
+const accountBtn = $('account')
 accountBtn.addEventListener('click', async () => {
   const { data: { session } } = await supabase.auth.getSession();
   if (session) {
-    if (confirm('Log out?')) logOut();
+    $('accountDlg').showModal()
   } else {
-    $('auth').showModal();
+    authDialog.showModal();
   }
 });
 
