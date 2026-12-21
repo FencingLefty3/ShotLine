@@ -1,4 +1,4 @@
-#ShotLine
+# ShotLine
 
 A screenwriting editor created with html.
 
@@ -20,10 +20,10 @@ http://fencinglefty.com/ShotLine
 
 ## FAQ
 
-Q. How do I edit or delete a project?
+Q. How do I edit or delete a project?     
 *Click the 3 dots on the project > options*
 
-Q. How are characters set?
+Q. How are characters set?     
 *By creating a dialog block (in the tool bar) the character set is used.*
 
 
