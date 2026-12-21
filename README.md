@@ -26,6 +26,8 @@ Q. How do I edit or delete a project?
 Q. How are characters set?     
 *By creating a dialog block (in the tool bar) the character set is used.*
 
+Q. How do I save my writing?     
+*Writing is saved automaticly. The status is shown next to the project title.*
 
 ## Run Locally
 
