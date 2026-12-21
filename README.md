@@ -20,7 +20,11 @@ http://fencinglefty.com/ShotLine
 
 ## FAQ
 
+Q. How do I edit or delete a project?
+*Click the 3 dots on the project > options*
 
+Q. How are characters set?
+*By creating a dialog block (in the tool bar) the character set is used.*
 
 
 ## Run Locally
