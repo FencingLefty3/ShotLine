@@ -1,10 +1,13 @@
 
-import './auth.js'
+import { initAuth } from './auth.js'
 import { supabase } from './client.js'
 
 export { supabase }
 
 export const $ = (id) => document.getElementById(id)
+
+const authDialog = $('auth')
+initAuth()
 
 const proDialog = $('createProject')
 const form = proDialog.querySelector('form')
